@@ -1,0 +1,7 @@
+.git
+target
+model
+runtime
+data
+.env
+.env.*

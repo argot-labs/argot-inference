@@ -1,0 +1,12 @@
+[package]
+name = "argot-mips"
+description = "Maximum-inner-product search: sign-bit first pass, exact rescore. Optional."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

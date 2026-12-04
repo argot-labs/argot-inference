@@ -1,0 +1,27 @@
+[package]
+name = "argot-server"
+description = "OpenAI-compatible embeddings server and command line"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "argot-inference"
+path = "src/main.rs"
+
+[dependencies]
+argot-embed = { path = "../argot-embed" }
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# server side only: no HTTP client is compiled in
+bytes = "1"
+http-body-util = "0.1"
+hyper = { version = "1", default-features = false, features = ["http1", "server"] }
+hyper-util = { version = "0.1", default-features = false, features = ["http1", "server-graceful", "tokio"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-io-timeout = "1.2"
+
+[lints]
+workspace = true

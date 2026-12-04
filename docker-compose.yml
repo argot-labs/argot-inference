@@ -1,0 +1,19 @@
+# scripts/fetch_model.sh && docker compose up
+services:
+  argot-inference:
+    build: .
+    ports:
+      # reachable from this machine only; there is no authentication
+      - "127.0.0.1:${ARGOT_PORT:-8080}:8080"
+    volumes:
+      - ./model:/model:ro
+    environment:
+      ARGOT_THREADS: "${ARGOT_THREADS:-2}"
+      ARGOT_SESSIONS: "${ARGOT_SESSIONS:-1}"
+    # the size this engine is built for
+    cpus: 2
+    mem_limit: 4g
+    read_only: true
+    # on stop, requests in progress get up to 25 s to finish
+    stop_grace_period: 30s
+    restart: unless-stopped

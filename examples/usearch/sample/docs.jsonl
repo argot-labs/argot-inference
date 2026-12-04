@@ -1,0 +1,12 @@
+{"id": "fees-annual", "text": "Premium card — Fees | The annual fee is charged on the card anniversary and waived when yearly spends cross the threshold."}
+{"id": "fees-late", "text": "Premium card — Late payment | A late payment fee applies when the minimum amount due is not received by the due date."}
+{"id": "profile-mobile", "text": "Profile — Contact details | Change your registered mobile number from the profile page and confirm it with a one-time password."}
+{"id": "profile-password", "text": "Profile — Password | Reset a forgotten netbanking password from the sign-in page using your customer number."}
+{"id": "card-block", "text": "Cards — Lost or stolen | Block a lost debit card at once from the app; a replacement is sent to your address."}
+{"id": "card-dispute", "text": "Cards — Disputes | Report a transaction you did not make within thirty days from your card statement."}
+{"id": "deposit-early", "text": "Fixed deposit — Early closure | Closing a deposit before maturity earns a lower rate and carries a penalty."}
+{"id": "account-minimum", "text": "Savings account — Balance | Keep the average monthly balance above the minimum to avoid a charge."}
+{"id": "loan-documents", "text": "Home loan — Documents | Provide identity proof, address proof, salary slips and six months of bank statements."}
+{"id": "loan-interest", "text": "Personal loan — Interest | Interest is calculated each month on the outstanding principal."}
+{"id": "insurance-grace", "text": "Insurance — Premium | A policy lapses if the premium is still unpaid when the grace period ends."}
+{"id": "upi-limit", "text": "UPI — Limits | A daily limit applies to UPI payments; new payees have a lower limit on the first day."}

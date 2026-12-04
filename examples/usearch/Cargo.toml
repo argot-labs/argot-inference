@@ -1,0 +1,17 @@
+[package]
+name = "argot-usearch-example"
+description = "Embed documents with argot-embed and search them with USearch"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+argot-embed = { path = "../../crates/argot-embed" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# builds C++ from source, so a C++ compiler is needed for this example only
+usearch = "2.26"
+
+# its own workspace: the server and the container image never need a C++ compiler
+[workspace]

@@ -1,0 +1,33 @@
+# build output
+target/
+__pycache__/
+*.dylib
+*.so
+
+# data, indexes and model weights never go into git
+data/
+*.f32
+*.npy
+*.ids.json
+*.jsonl
+queries.json
+*.onnx
+*.onnx_data
+*.gguf
+*.safetensors
+# small golden vectors for tests are the one exception
+!tests/fixtures/**
+
+# secrets and local files
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# downloaded by scripts/fetch_*.sh
+model/
+runtime/
+
+# made-up sample data for the examples
+!examples/*/sample/*.jsonl
+examples/usearch/target/
