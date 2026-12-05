@@ -1,5 +1,7 @@
 # argot-inference
 
+[Argot Labs](https://argot-labs.github.io/) · [Blog: latency, memory and accuracy](https://argot-labs.github.io/blog/argot-inference/) · [Blog: how the model was built](https://argot-labs.github.io/blog/artha-embed-indianfs-v1/)
+
 Text embeddings on small CPU-only machines, in Rust. One binary and ONNX Runtime; no Python and no
 GPU at run time.
 
