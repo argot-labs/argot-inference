@@ -7,7 +7,8 @@ RUN bash scripts/fetch_onnxruntime.sh /opt/ort \
  && ln -s "$(ls /opt/ort/libonnxruntime.so* | head -1)" /opt/ort/onnxruntime.so
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY crates/ crates/
-RUN cargo build --release --locked
+# only the server: the hybrid tools are not part of the image
+RUN cargo build --release --locked -p argot-server
 # the binary links these crates statically, so their licence texts travel with the image
 RUN cargo vendor --locked /tmp/vendor >/dev/null \
  && mkdir -p /out/third-party \

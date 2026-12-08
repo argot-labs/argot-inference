@@ -1,0 +1,20 @@
+[package]
+name = "argot-hybrid"
+description = "Hybrid search: BM25 over title, section and text, fused with dense scores; eval and tune"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "argot-hybrid"
+path = "src/main.rs"
+
+[dependencies]
+argot-embed = { path = "../argot-embed" }
+rust-stemmers = "1.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints]
+workspace = true

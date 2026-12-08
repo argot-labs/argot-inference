@@ -1,0 +1,16 @@
+{"id":"aurum-fees","title":"Aurum card","section":"Fees","text":"The annual fee is charged on the card anniversary and waived when yearly spends cross the threshold."}
+{"id":"saffron-fees","title":"Saffron card","section":"Fees","text":"There is no joining fee; the annual fee is reversed after the first purchase each year."}
+{"id":"aurum-lounge","title":"Aurum card","section":"Airport lounges","text":"Eight complimentary domestic lounge visits a year, two in each quarter."}
+{"id":"saffron-lounge","title":"Saffron card","section":"Airport lounges","text":"Lounge access is not included with this card."}
+{"id":"fees-late","title":"Cards","section":"Late payment","text":"A late payment fee applies when the minimum amount due is not received by the due date."}
+{"id":"profile-mobile","title":"Profile","section":"Contact details","text":"Change your registered mobile number from the profile page and confirm it with a one-time password."}
+{"id":"profile-password","title":"Profile","section":"Password","text":"Reset a forgotten netbanking password from the sign-in page using your customer number."}
+{"id":"card-block","title":"Cards","section":"Lost or stolen","text":"Block a lost debit card at once from the app; a replacement is sent to your address."}
+{"id":"card-dispute","title":"Cards","section":"Disputes","text":"Report a transaction you did not make within thirty days from your card statement."}
+{"id":"deposit-early","title":"Fixed deposit","section":"Early closure","text":"Closing a deposit before maturity earns a lower rate and carries a penalty."}
+{"id":"account-minimum","title":"Savings account","section":"Balance","text":"Keep the average monthly balance above the minimum to avoid a charge."}
+{"id":"loan-documents","title":"Home loan","section":"Documents","text":"Provide identity proof, address proof, salary slips and six months of bank statements."}
+{"id":"loan-interest","title":"Personal loan","section":"Interest","text":"Interest is calculated each month on the outstanding principal."}
+{"id":"insurance-grace","title":"Insurance","section":"Premium","text":"A policy lapses if the premium is still unpaid when the grace period ends."}
+{"id":"upi-limit","title":"UPI","section":"Limits","text":"A daily limit applies to UPI payments; new payees have a lower limit on the first day."}
+{"id":"nri-account","title":"NRI account","section":"Opening","text":"Open an NRE or NRO account online with a passport, visa and overseas address proof."}

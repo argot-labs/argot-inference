@@ -13,3 +13,6 @@ licence texts in /usr/share/argot-inference/third-party.
 The reference vectors in tests/fixtures/golden.json were produced with
 argot-labs/artha-embed-indianfs-v1 (Apache-2.0), a modified version of Google's
 EmbeddingGemma-2. The texts in that file were written for this repository.
+
+The argot-hybrid binary uses rust-stemmers (MIT/BSD-3-Clause, Copyright 2017 Jakob Demler), which
+contains Snowball stemming algorithms (BSD-3-Clause).

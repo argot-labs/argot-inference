@@ -1,0 +1,13 @@
+{"text":"is there a yearly charge on the aurum card","relevant":["aurum-fees"],"group":"aurum-fee","tags":["natural"]}
+{"text":"aurum annual fee","relevant":["aurum-fees"],"group":"aurum-fee","tags":["keyword"]}
+{"text":"saffron card joining fee","relevant":["saffron-fees"],"group":"saffron-fee","tags":["keyword"]}
+{"text":"does the saffron card give lounge access","relevant":["saffron-lounge"],"group":"saffron-lounge","tags":["natural"]}
+{"text":"aurum lounge visits","relevant":["aurum-lounge"],"group":"aurum-lounge","tags":["keyword"]}
+{"text":"update my phone number","relevant":["profile-mobile"],"group":"mobile","tags":["natural"]}
+{"text":"I lost my debit card","relevant":["card-block"],"group":"block","tags":["natural"]}
+{"text":"someone used my card, how do I complain","relevant":["card-dispute"],"group":"dispute","tags":["natural"]}
+{"text":"break my FD before it matures","relevant":["deposit-early"],"group":"fd","tags":["natural"]}
+{"text":"what papers do I need for a housing loan","relevant":["loan-documents"],"group":"loan-docs","tags":["natural"]}
+{"text":"missed my insurance payment","relevant":["insurance-grace"],"group":"insurance","tags":["natural"]}
+{"text":"how much can I send by UPI in a day","relevant":["upi-limit"],"group":"upi","tags":["natural"]}
+{"text":"NRE account documents","relevant":["nri-account"],"group":"nri","tags":["keyword"]}

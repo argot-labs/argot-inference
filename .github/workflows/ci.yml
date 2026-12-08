@@ -56,3 +56,10 @@ jobs:
           examples/usearch/target/release/argot-usearch-example model \
             examples/usearch/sample/docs.jsonl examples/usearch/sample/queries.jsonl | tee example.txt
           grep -q 'index 1.0000, exact scan 1.0000' example.txt
+      - name: Hybrid search runs on the sample
+        run: |
+          target/release/argot-hybrid eval --model-dir model --threads 2 \
+            --docs examples/hybrid/sample/docs.jsonl --queries examples/hybrid/sample/queries.jsonl | tee hybrid.txt
+          grep -Eq '^  hybrid +r@1 [0-9.]+  r@3 1.000' hybrid.txt
+          echo "aurum card fee" | target/release/argot-hybrid search --model-dir model \
+            --docs examples/hybrid/sample/docs.jsonl --k 1 | grep -q '"aurum-fees"'

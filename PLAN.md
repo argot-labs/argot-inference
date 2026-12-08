@@ -1,6 +1,6 @@
 # argot-inference: plan
 
-Updated 2026-12-05.
+Updated 2026-12-08.
 
 ## 1. Goal
 
@@ -65,6 +65,34 @@ Use ONNX Runtime 1.32. In early tests 1.20 was about ten times slower on this mo
   questions are copies of the full question. The next benchmark should fix both.
 - The benchmark is closed and the engine's CI cannot use it. CI checks vector agreement; recall needs
   `eval` run on a machine that holds the data.
+
+## 3a. Hybrid search (added 2026-12-08, v0.2.0)
+
+BM25 over title, section and text, mixed with the vector scores, in `crates/argot-hybrid`. A separate
+binary: the server and its image do not change. Measured with every vector from this engine (int8),
+1,490 questions over 35,110 chunks, settings chosen by 5-fold cross-validation with source pages kept
+whole, scores out of fold.
+
+| vectors | search | r@1 | r@3 | r@5 | r@10 | r@30 |
+|---|---|---|---|---|---|---|
+| this engine, int8 | dense | .382 | .554 | .619 | .697 | .796 |
+| this engine, int8 | hybrid | .448 | .624 | .685 | .767 | .858 |
+| this engine, int8 | hybrid, default settings (chosen on this benchmark) | .449 | .626 | .685 | .771 | .859 |
+| gemini-embedding-2, 3072 | dense | .370 | .548 | .617 | .695 | .805 |
+| gemini-embedding-2, 3072 | hybrid | .458 | .642 | .701 | .770 | .866 |
+
+- Hybrid minus dense, this engine, r@10: +7.0 points (95 % interval over groups +4.3 to +9.8).
+- This engine minus Gemini, both hybrid: r@1 -0.9, r@3 -1.8, r@10 -0.3; every interval crosses zero.
+- The default (score fusion, z-score, dense weight 0.6, depths 200/200, field weights 1,1,1,
+  stopwords dropped) was chosen on this benchmark, so its row is in-sample.
+- Inside 2 CPU / 4 GB (Linux arm64, M1 Pro): BM25 + fusion 0.76 ms a query, index build 1.8 s,
+  whole `eval` peak 0.79 GB.
+- Found on the way: the earlier prototype's BM25 weighted the section, not the title, three times
+  (SQLite FTS5 counts every column, including the id). Hybrid with it gained only about 2 points.
+- Not helpful here: boosting passages from the same page.
+- Passages with a title and no section must keep the separator (`Title —  | text`), as in training
+  and in the published index. Writing `Title | text` for the 252 such passages moved recall@10 to
+  .700, away from the published .697; `argot-hybrid` now writes the trained shape.
 
 ## 4. Speed and memory
 

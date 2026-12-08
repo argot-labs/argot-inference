@@ -60,6 +60,69 @@ With the OpenAI Python client, pass it as `extra_body={"input_type": "query"}`.
 
 Also: `GET /v1/models`, `GET /health`, `GET /metrics`.
 
+## Hybrid search: add keyword search to the vectors
+
+Embeddings miss some things a keyword index catches: product names, abbreviations, exact terms.
+Mixing a BM25 keyword search with the vector search lifts recall for a strong embedding model as
+well. It works the same with any vector database: the server stays embeddings-only, and the mix
+happens after both searches.
+
+On the model's benchmark (1,490 questions over 35,110 passages, 2026-12-08):
+
+| vectors | search | r@1 | r@3 | r@5 | r@10 | r@30 |
+|---|---|---|---|---|---|---|
+| artha-embed-indianfs-v1, int8 from this engine | vectors only | .382 | .554 | .619 | .697 | .796 |
+| | **hybrid** | **.448** | **.624** | **.685** | **.767** | **.858** |
+| gemini-embedding-2, 3072 dimensions (hosted) | vectors only | .370 | .548 | .617 | .695 | .805 |
+| | **hybrid** | **.458** | **.642** | **.701** | **.770** | **.866** |
+
+Hybrid search adds about 7 points of recall@10 for both models. The 95 % intervals of the gain,
+over the 222 source pages the questions come from, are +4.3 to +9.8 points (ours) and +5.4 to +9.9
+(Gemini). Hybrid rows are out of fold: settings chosen by 5-fold cross-validation with each source
+page kept in one fold, and scored on the fold they were not chosen on. With hybrid search the two
+models are level: no gap is outside its 95 % interval.
+
+### How the mix works
+
+1. Vector search: the top 200 passages and their cosine scores, from your vector database.
+2. Keyword search: the top 200 passages by BM25 over title, section and text (English words stemmed,
+   English stopwords dropped from the query).
+3. Take the union. A passage missing from one list gets that list's lowest score.
+4. Standardise each list's scores over the union (z-score), then rank by
+   `0.6 × vector + 0.4 × keyword`.
+
+Any keyword engine can provide step 2 (Postgres full-text search, OpenSearch, SQLite FTS5). The
+weights above were measured on our benchmark; tune them on yours.
+
+### `argot-hybrid`: measure and tune on your own data
+
+A separate binary (it is not in the server or its container image) that runs both searches in
+memory, so you can check what hybrid search does on your documents before building it in.
+
+```bash
+cargo build --release -p argot-hybrid
+# documents: {"id", "text", "title"?, "section"?}; queries: {"text", "relevant": [ids], "group"?, "tags"?}
+target/release/argot-hybrid eval --model-dir model \
+  --docs examples/hybrid/sample/docs.jsonl --queries examples/hybrid/sample/queries.jsonl
+target/release/argot-hybrid tune --model-dir model --docs docs.jsonl --queries queries.jsonl \
+  --doc-vectors docs.f32 --query-vectors queries.f32
+echo "aurum card fee" | target/release/argot-hybrid search --model-dir model \
+  --docs examples/hybrid/sample/docs.jsonl --k 3
+```
+
+- `eval` prints recall@k for vectors only, BM25 only and hybrid, with 95 % intervals of the gain.
+- `tune` tries 408 settings (fusion method, weights, field weights, stopwords) with grouped
+  cross-validation, reports the gain you can expect on unseen queries, and prints the flags to use.
+  Give queries a `group` (the page or topic they were written from) so related queries stay in one
+  fold. With a few hundred labelled queries or fewer, keep the defaults unless `tune` shows a clear
+  gain.
+- `search` answers queries from stdin as JSON lines, for a quick look.
+- `--doc-vectors` and `--query-vectors` save the vectors on the first run and reuse them after.
+  Documents are encoded as `title — section | text`, the shape the model was trained on.
+
+Inside a 2 CPU / 4 GB container (Linux arm64, M1 Pro), BM25 and fusion took 0.76 ms per query over
+35,110 passages, building the BM25 index 1.8 s, and the whole `eval` peaked at 0.79 GB of memory.
+
 ## Running it as a service
 
 **Limits and timeouts**
@@ -122,7 +185,9 @@ connections. It contains no request text. It is on the same port as the API, wit
 |---|---|
 | `crates/argot-embed` | load the model, tokenise, encode |
 | `crates/argot-server` | HTTP API and the command line |
+| `crates/argot-hybrid` | BM25, fusion and tuning: the `argot-hybrid` binary, not used by the server |
 | `crates/argot-mips` | optional in-process vector search, not used by the server |
+| `examples/hybrid` | made-up documents and queries for `argot-hybrid` |
 | `examples/usearch` | embed, index and search with USearch (needs a C++ compiler) |
 | `scripts/` | pinned downloads, container benchmark and smoke test, key check, fixture generator |
 | `tests/fixtures/` | made-up sentences with their fp32 reference vectors |
